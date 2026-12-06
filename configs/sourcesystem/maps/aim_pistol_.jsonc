@@ -1,0 +1,38 @@
+{
+  // Matches aim_pistol_* maps and overrides aim_.jsonc (longer prefix wins)
+  "InheritGlobal": true,
+  "Settings": {
+    "AnnounceMapRulesOnRoundStart": true,
+    "AnnouncementMode": "chat"
+  },
+  "Player": {
+    "Enabled": true,
+    "Armor": 100,
+    "Helmet": true,
+    "RefillClipOnKill": true,
+    "RefillAmmoOnKill": true
+  },
+  "Loadout": {
+    "Enabled": true,
+    "StripWeaponsOnSpawn": true,
+    "PreserveKnife": true,
+    "PreserveC4": true,
+    "SelectPrimaryOnSpawn": true,
+    "RespectPlayerMenuSelection": true
+  },
+  "WeaponMenu": {
+    "Enabled": true,
+    "Mode": "PistolOnly",
+    "OpenOnSpawn": true,
+    "GiveImmediatelyOnSelect": true,
+    "GiveImmediatelyGraceSeconds": 15.0,
+    "StripBeforeGive": true,
+    "ShowSameAndRandomOptions": true,
+    "RestrictOtherWeapons": true,
+    "DefaultPrimary": null,
+    "DefaultPistol": "weapon_deagle",
+    "AllowedCategories": [
+      "pistols"
+    ]
+  }
+}

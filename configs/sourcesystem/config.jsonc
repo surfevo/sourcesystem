@@ -1,0 +1,72 @@
+{
+  // Global defaults applied across all maps (maps/*.jsonc and "Maps" override these layers)
+  "Main": {
+    "Settings": {
+      "Prefix": "[gold][SourceSystem][default] ",
+      "AnnounceMapRulesOnRoundStart": false,
+      "AnnouncementMode": "chat", // "chat", "centerhtml", "hud", or "both"
+      "ApplyLoadoutToBots": true,
+      "UseCustomHudMenu": true,
+      "HudMenuPosition": "left", // "left", "center", or "right"
+      "WarmupPreset": "", // Optional preset name applied automatically during warmup
+      "EnableQuickWeaponShortcuts": true, // !ak, !m4, !awp, !deagle, !usp, ...
+      "EnableCookiesPersistence": true,
+      "DefaultLanguage": "tr"
+    },
+    "WeaponDatas": {
+      "weapon_deagle": {
+        "ReloadAfterShoot": false,
+        "OnlyHeadshot": true,
+        "UnlimitedAmmo": true
+      },
+      "weapon_awp": {
+        "Clip": 10,
+        "UnlimitedAmmo": true
+      }
+    },
+    "AntiSpam": {
+      "Enabled": true,
+      "EnableDropSpamProtection": true,
+      "DropCooldownSeconds": 1.2,
+      "MaxDropsInWindow": 3,
+      "DropWindowSeconds": 4.0,
+      "DropPenaltySeconds": 2.5,
+      "AllowC4DropAlways": true,
+      "EnableBuySpamProtection": true,
+      "BuyCooldownSeconds": 0.5,
+      "MaxBuysInWindow": 4,
+      "BuyWindowSeconds": 3.0,
+      "BuyPenaltySeconds": 2.0,
+      "EnableGroundCleaner": true,
+      "GroundCleanerIntervalSeconds": 2.0,
+      "GroundItemLifetimeSeconds": 15.0,
+      "GrenadeGroundLifetimeSeconds": 8.0,
+      "MaxGroundItemsLimit": 12,
+      "CleanOnRoundStart": true,
+      "CleanOnRoundEnd": false,
+      "CleanDecoyProjectiles": true,
+      "MaxDecoyProjectilesLimit": 3,
+      "ProtectedWeapons": ["weapon_c4"],
+      "NotifyPlayerOnBlock": true,
+      "WarningCooldownSeconds": 2.0,
+      "DropSpamWarningMessage": "[lightred]Cok hizli silah atiyorsunuz! Lutfen bekleyin.[default]",
+      "BuySpamWarningMessage": "[lightred]Cok hizli silah satin aliyorsunuz! Lutfen bekleyin.[default]",
+      "AdminPermission": "sourcesystem.admin"
+    },
+    "Parachute": {
+      "Enabled": true,
+      "FallSpeed": 85.0,
+      "Linear": true,
+      "Decrease": 0.0,
+      "Model": "",
+      "AdminFlag": "",
+      "DisableWhenCarryingHostage": false
+    }
+  },
+
+  // Reusable rule bundles (can also be placed in presets/*.jsonc)
+  "Presets": {},
+
+  // Inline map-specific overrides (external files in maps/*.jsonc also work automatically)
+  "Maps": {}
+}

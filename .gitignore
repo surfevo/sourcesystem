@@ -1,0 +1,22 @@
+# Build directories
+build/
+build-*/
+dist/
+artifacts/
+out/
+*.smx
+*.dll
+*.so
+*.pdb
+*.exp
+*.lib
+*.obj
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.sln
+*.vcxproj*
+.DS_Store
+Thumbs.db

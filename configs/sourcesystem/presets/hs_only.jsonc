@@ -1,0 +1,21 @@
+{
+  // Example preset: add "Presets": ["hs_only"] in config.jsonc / maps/*.jsonc or use !ss_preset hs_only
+  "Player": {
+    "Enabled": true,
+    "Armor": 100,
+    "Helmet": true,
+    "HealOnKill": 15,
+    "RefillClipOnKill": true,
+    "RefillOnHeadshotOnly": true
+  },
+  "WeaponDatas": {
+    "weapon_ak47": {
+      "OnlyHeadshot": true,
+      "OneTapHeadshot": true
+    },
+    "weapon_deagle": {
+      "OnlyHeadshot": true,
+      "OneTapHeadshot": true
+    }
+  }
+}
