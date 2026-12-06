@@ -36,6 +36,7 @@
 #include <source2mod/ISource2ModPlugin.h>
 #include <source2mod/ISource2ModScheduler.h>
 #include <source2mod/ISource2ModTranslations.h>
+#include <source2mod/sdk/schema/classes/CBasePlayerWeapon.h>
 #include <source2mod/sdk/schema/classes/CCSGameRules.h>
 #include <source2mod/sdk/schema/classes/CCSPlayerController.h>
 #include <source2mod/sdk/schema/classes/CCSPlayerPawn.h>
@@ -47,6 +48,8 @@
 #include <cstring>
 #include <string>
 #include <vector>
+
+SOURCE2MOD_GLOBALVARS();
 
 namespace sourcesystem
 {
@@ -66,7 +69,7 @@ public:
     const char* GetDescription() override { return "Map-aware CS2 weapon rules, damage/VData overrides, loadouts, utility, parachute, anti-spam & weapon menu"; }
     const char* GetVersion() override { return "1.0.0"; }
 
-    bool Load(ISource2ModAPI* pApi, char* pszError, size_t uMaxlen, bool bLate) override
+    bool Load(ISource2ModAPI* api, char* pszError, size_t uMaxlen, bool bLate) override
     {
         SOURCE2MOD_SAVEVARS();
         (void)pszError;
@@ -612,8 +615,8 @@ public:
             return false;
         }
 
-        CCSPlayer_WeaponServices* ws = pPawn->m_pWeaponServices();
-        CCSPlayer_ItemServices* is = pPawn->m_pItemServices();
+        CCSPlayer_WeaponServices* ws = static_cast<CCSPlayer_WeaponServices*>(pPawn->m_pWeaponServices());
+        CCSPlayer_ItemServices* is = static_cast<CCSPlayer_ItemServices*>(pPawn->m_pItemServices());
         if (!ws || !is)
         {
             return false;

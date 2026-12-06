@@ -104,7 +104,7 @@ void MenuController::QueueRetireSlotMenus(int slot)
     if (!m_flushScheduled && g_pSource2ModScheduler)
     {
         m_flushScheduled = true;
-        g_pSource2ModScheduler->NextTick([this]() {
+        g_pSource2ModScheduler->NextFrame([this]() {
             FlushRetiredMenus();
         });
     }
@@ -188,12 +188,12 @@ void MenuController::OpenBuiltMenu(CCSPlayerController* pPlayer, IBaseMenu* pRoo
 
     CPlayerSlot slot = pPlayer->GetPlayerSlot();
     pRoot->SetEndHandler([this, s = slot.Get()](CCSPlayerController*, MenuEndReason reason) {
-        if (reason != MenuEndReason::Interrupted && s >= 0 && s < kMaxSlots)
+        if (reason != MenuEndReason::Replaced && s >= 0 && s < kMaxSlots)
         {
             if (!m_flushScheduled && g_pSource2ModScheduler)
             {
-                // Retire on next tick only if not immediately replaced
-                g_pSource2ModScheduler->NextTick([this, s]() {
+                // Retire on next frame only if not immediately replaced
+                g_pSource2ModScheduler->NextFrame([this, s]() {
                     // Only retire if no active menu belongs to this pool
                     if (s >= 0 && s < kMaxSlots && !m_slotMenus[s].empty())
                     {

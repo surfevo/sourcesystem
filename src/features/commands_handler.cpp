@@ -2,6 +2,7 @@
 
 #include "core/config_manager.h"
 #include "core/jsonc.h"
+#include "core/map_rule_resolver.h"
 #include "core/weapon_catalog.h"
 #include "features/antispam_handler.h"
 #include "features/menu_controller.h"
@@ -296,6 +297,7 @@ void CommandsHandler::HandleQuickWeaponAlias(const Source2ModCommandContext& ctx
     m_prefs->Save(pPlayer);
 
     const bool gave = m_host->TryGiveMenuWeapon(pPlayer, weaponClassname, true);
+    m_host->Stats().quickShortcutsUsed++;
     std::string disp = WeaponCatalog::GetDisplayName(weaponClassname);
     ReplyFormatted(ctx, m_host->TranslateFor(pPlayer, gave ? "menu.selected_given" : "menu.selected_saved", {disp}));
 }
@@ -514,15 +516,18 @@ void CommandsHandler::HandleStats(const Source2ModCommandContext& ctx)
 
     const StatsTracker& st = m_host->Stats();
     std::ostringstream oss;
-    oss << "[SourceSystem Stats] Kills=" << st.kills
-        << " | Headshots=" << st.headshots
-        << " | Refills=" << st.refills
-        << " | BlockedAcquires=" << st.blockedAcquires
-        << " | BlockedDrops=" << st.blockedDrops
-        << " | BlockedBuys=" << st.blockedBuys
-        << " | GroundCleaned=" << st.groundCleaned
-        << " | ParachuteUses=" << st.parachuteUses
+    oss << "[SourceSystem Stats] KillsRewarded=" << st.killsRewarded
+        << " | DmgModified=" << st.damageModified
+        << " | DmgBlocked=" << st.damageBlocked
+        << " | Refills=" << st.grenadeRefills
+        << " | AcqBlocked=" << (st.acquireBlockedByRule + st.acquireBlockedByQuota)
+        << " | DropBlocked=" << (st.dropBlocked + st.dropSpamBlocked)
+        << " | BuySpamBlocked=" << st.buySpamBlocked
+        << " | GroundCleaned=" << (st.groundItemsCleaned + st.decoyProjectilesCleaned)
+        << " | ParachuteUses=" << st.parachuteActivations
         << " | MenuOpens=" << st.menuOpens
+        << " | MenuSelections=" << st.menuSelections
+        << " | QuickShortcuts=" << st.quickShortcutsUsed
         << " | ConfigReloads=" << st.configReloads;
     ReplyPlain(ctx, oss.str());
 }

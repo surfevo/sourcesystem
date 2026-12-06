@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/map_rule_resolver.h"
 #include "features/plugin_context.h"
 
 #include <source2mod/ISource2ModMenus.h>

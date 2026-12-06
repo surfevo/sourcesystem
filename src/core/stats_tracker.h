@@ -21,6 +21,8 @@ struct StatsTracker
     uint64_t quickShortcutsUsed = 0;
     uint64_t grenadeRefills = 0;
     uint64_t parachuteActivations = 0;
+    uint64_t menuOpens = 0;
+    uint64_t configReloads = 0;
 
     void Reset()
     {
