@@ -1,0 +1,429 @@
+{
+  // ============================================================================
+  // SourceSystem - Example / Template Map Configuration (map_name.jsonc)
+  // ============================================================================
+  // Location:
+  //   addons/source2mod/configs/sourcesystem/maps/<map_name_or_pattern>.jsonc
+  //
+  // How It Works:
+  //   1) Copy this file and rename it to match your target map:
+  //      - Exact map name : de_dust2.jsonc
+  //      - Prefix match   : aim_.jsonc (or aim_*.jsonc) -> all aim_* maps
+  //      - Contains match : _awp_.jsonc -> maps containing "awp" in their name
+  //      - Alternatively, override the filename with the "Pattern" field:
+  //          "Pattern": "regex:^surf_.*_go$"
+  //          "Pattern": "workshop:3070244462"
+  //          "Pattern": "*"  (default layer for all maps)
+  //
+  //   2) Layer Merge Order:
+  //      Main (config.jsonc) -> Matching Maps/*.jsonc profiles (sorted by Priority)
+  //      -> Active Presets -> WarmupPreset (when in warmup)
+  //
+  //   3) Reset Tokens:
+  //      To clear/reset a value inherited from Global/Main on this map,
+  //      set the field to "default", "none", "reset", or null.
+  //
+  //   4) Chat Color Tags (for Prefix / Message fields):
+  //      [default], [/], [white], [darkred], [lightpurple], [green], [olive],
+  //      [lime], [red], [grey], [gray], [yellow], [silver], [bluegrey], [blue],
+  //      [darkblue], [purple], [magenta], [lightred], [gold], [orange]
+  //
+  // NOTE: This file is a template and ships with "Enabled": false.
+  //       When creating your own map config, set "Enabled": true.
+  // ============================================================================
+
+  // Whether this map profile is active (default: true)
+  "Enabled": false,
+
+  // Whether to inherit Global/Main rules (true: merge on top, false: start clean)
+  "InheritGlobal": true,
+
+  // Optional map pattern (inferred from filename if omitted)
+  // Examples: "de_mirage", "aim_*", "_awp_", "regex:^surf_", "workshop:123456789"
+  "Pattern": "map_name",
+
+  // Merge order when multiple profiles match the same map (higher values override earlier ones)
+  "Priority": 10,
+
+  // Apply reusable rule bundles from presets/*.jsonc or config.jsonc -> Presets
+  // For a single preset, "Preset": "hs_only" is also supported.
+  "Presets": [
+    // "hs_only"
+  ],
+
+  // ----------------------------------------------------------------------------
+  // 1. GENERAL SETTINGS (Settings)
+  // ----------------------------------------------------------------------------
+  "Settings": {
+    // Prefix prepended to chat messages
+    "Prefix": "[gold][SourceSystem][default] ",
+
+    // Announce active map rules to players at round start
+    "AnnounceMapRulesOnRoundStart": true,
+
+    // Announcement delivery mode: "chat" | "centerhtml" | "hud" | "both"
+    "AnnouncementMode": "chat",
+
+    // Apply loadout/equipment rules to bots as well
+    "ApplyLoadoutToBots": true,
+
+    // Use Panorama HUD menu if CustomhudManager_s2m is loaded (falls back to CenterHtmlMenu)
+    "UseCustomHudMenu": true,
+
+    // HUD menu screen position: "left" | "center" | "right"
+    "HudMenuPosition": "left",
+
+    // Preset name automatically applied during warmup (empty = disabled)
+    "WarmupPreset": "",
+
+    // Enable quick weapon chat shortcuts such as !ak, !m4, !awp, !deagle, !usp
+    "EnableQuickWeaponShortcuts": true,
+
+    // Persist player preferences (weapon selection, auto-menu, parachute) via cookies
+    "EnableCookiesPersistence": true,
+
+    // Default translation language: "tr" | "en" | "pt-br"
+    "DefaultLanguage": "en"
+  },
+
+  // ----------------------------------------------------------------------------
+  // 2. PLAYER RULES (Player)
+  // ----------------------------------------------------------------------------
+  "Player": {
+    "Enabled": true,
+
+    // Spawn health and maximum health cap (min: 1)
+    "Health": 100,
+    "MaxHealth": 100,
+
+    // Spawn armor (0-100+), helmet, and defuser kit (CT)
+    "Armor": 100,
+    "Helmet": true,
+    "Defuser": false,
+
+    // Gravity and movement speed multipliers (1.0 = normal)
+    "GravityScale": 1.0,
+    "VelocityModifier": 1.0,
+
+    // Fall damage multiplier (0.0 = no fall damage, 1.0 = normal)
+    "FallDamageMultiplier": 1.0,
+
+    // Self-damage (grenades, molotovs, etc.) and teammate friendly fire
+    "SelfDamage": true,
+    "FriendlyFire": false,
+
+    // Prevent dropping all weapons
+    "BlockAllDrops": false,
+
+    // Automatically remove all dropped weapons after X seconds (0 = disabled)
+    "AutoRemoveDroppedAfterSeconds": 0.0,
+
+    // Health/armor gained per kill and maximum heal cap
+    "HealOnKill": 0,
+    "ArmorOnKill": 0,
+    "MaxHealOnKill": 100,
+
+    // Refill active clip / reserve ammo on kill
+    "RefillClipOnKill": false,
+    "RefillAmmoOnKill": false,
+
+    // If true, the kill rewards above only trigger on headshot kills
+    "RefillOnHeadshotOnly": false,
+
+    // KillStreak chat announcement and extra speed bonus per streak
+    "KillStreakAnnounce": false,
+    "KillStreakSpeedBonus": 0.0
+  },
+
+  // ----------------------------------------------------------------------------
+  // 3. SPAWN LOADOUT (Loadout)
+  // ----------------------------------------------------------------------------
+  "Loadout": {
+    "Enabled": false,
+
+    // Strip existing weapons on spawn (except PreserveKnife / PreserveC4)
+    "StripWeaponsOnSpawn": true,
+    "PreserveKnife": true,
+    "PreserveC4": true,
+
+    // Weapons given on spawn to everyone, T only, CT only, or VIP players
+    "GiveWeapons": [],
+    "GiveWeaponsT": ["weapon_ak47", "weapon_deagle"],
+    "GiveWeaponsCT": ["weapon_m4a1_silencer", "weapon_deagle"],
+    "GiveWeaponsVip": ["weapon_hegrenade", "weapon_flashbang"],
+
+    // Admin/VIP flags required for GiveWeaponsVip
+    "VipFlags": ["@css/vip", "sourcesystem.vip"],
+
+    // Automatically switch to the primary weapon on spawn
+    "SelectPrimaryOnSpawn": true,
+
+    // If true, a player's !guns menu selection overrides GiveWeapons
+    "RespectPlayerMenuSelection": true
+  },
+
+  // ----------------------------------------------------------------------------
+  // 4. WEAPON MENU (WeaponMenu)
+  // ----------------------------------------------------------------------------
+  "WeaponMenu": {
+    "Enabled": false,
+
+    // Menu mode: "Full" (Primary + Pistol) | "PistolOnly" | "PrimaryOnly"
+    "Mode": "Full",
+
+    // Automatically open the weapon menu when a player spawns
+    "OpenOnSpawn": false,
+
+    // Give the selected weapon immediately on selection (within GraceSeconds)
+    "GiveImmediatelyOnSelect": true,
+    "GiveImmediatelyGraceSeconds": 15.0,
+
+    // Strip current weapons before giving the newly selected weapon
+    "StripBeforeGive": true,
+
+    // Show "Same Weapons" and "Random Weapons" options in the menu
+    "ShowSameAndRandomOptions": true,
+
+    // Restrict using weapons not allowed by the menu
+    "RestrictOtherWeapons": false,
+
+    // Default weapons when the player has not made a selection yet
+    "DefaultPrimary": "weapon_ak47",
+    "DefaultPistol": "weapon_deagle",
+
+    // Allowed categories:
+    // "rifles", "snipers", "smgs", "shotguns", "heavy", "pistols", "grenades", "equipment"
+    "AllowedCategories": ["rifles", "snipers", "smgs", "pistols"],
+
+    // If non-empty, only these weapons appear in the menu
+    "AllowedWeapons": [],
+
+    // Weapons excluded from the menu (e.g., ["weapon_scar20", "weapon_g3sg1"])
+    "ExcludedWeapons": []
+  },
+
+  // ----------------------------------------------------------------------------
+  // 5. WEAPON RULES & VDATA OVERRIDES (WeaponDatas)
+  // ----------------------------------------------------------------------------
+  // Use CS2 weapon classnames as keys:
+  //   Rifles   : weapon_ak47, weapon_m4a1, weapon_m4a1_silencer, weapon_aug, weapon_sg556, weapon_famas, weapon_galilar
+  //   Snipers  : weapon_awp, weapon_ssg08, weapon_scar20, weapon_g3sg1
+  //   SMGs     : weapon_mp9, weapon_mac10, weapon_mp5sd, weapon_mp7, weapon_ump45, weapon_p90, weapon_bizon
+  //   Shotguns : weapon_xm1014, weapon_nova, weapon_mag7, weapon_sawedoff
+  //   Heavy    : weapon_m249, weapon_negev
+  //   Pistols  : weapon_deagle, weapon_usp_silencer, weapon_glock, weapon_p250, weapon_fiveseven,
+  //              weapon_tec9, weapon_cz75a, weapon_elite, weapon_hkp2000, weapon_revolver
+  //   Grenades : weapon_hegrenade, weapon_flashbang, weapon_smokegrenade, weapon_molotov, weapon_incgrenade, weapon_decoy
+  //   Equipment: weapon_taser, weapon_c4, weapon_knife
+  "WeaponDatas": {
+    "weapon_ak47": {
+      // --- Lifecycle & Scope ---
+      "Enabled": true,               // Setting false removes this weapon rule from the layer
+      "Team": "",                    // Empty = all | "T" | "CT"
+      "AllowInWarmup": true,         // Whether the rule applies during warmup
+      "WarmupOnly": false,           // Whether the rule applies ONLY during warmup
+      "MinRound": 0,                 // Minimum round number for this rule (0 = no limit)
+      "MaxRound": 0,                 // Maximum round number for this rule (0 = no limit)
+      "DisableInPistolRound": false, // Disable this rule during pistol rounds
+      "PistolRoundOnly": false,      // Enable this rule ONLY during pistol rounds
+
+      // --- Clip, Ammo & Reload ---
+      "Clip": 30,                    // Magazine capacity (VData)
+      "Ammo": 90,                    // Reserve ammo capacity (VData)
+      "UnlimitedAmmo": false,        // Unlimited reserve ammo
+      "UnlimitedClip": false,        // Clip never decreases (no reload needed)
+      "ReloadAfterShoot": false,     // Automatically reload after every shot
+
+      // --- Extended CCSWeaponBaseVData Properties ---
+      "Price": 2700,                 // Buy price
+      "KillAward": 300,              // Cash reward per kill
+      "CycleTime": 0.1,              // Fire interval in seconds (min: 0.01; lower = faster)
+      "MaxSpeed": 215.0,             // Max movement speed while holding this weapon
+      "AttackMovespeedFactor": 0.34, // Movement speed factor while firing
+      "HeadshotMultiplier": 4.0,     // Headshot damage multiplier
+      "ArmorRatio": 1.55,            // Armor penetration ratio
+      "Penetration": 2.0,            // Wall penetration power
+      "Range": 8192.0,               // Maximum effective range
+      "RangeModifier": 0.98,         // Damage retention over distance
+      "NumBullets": 1,               // Pellets/bullets per shot (e.g., shotguns)
+      "Spread": 0.0,                 // Base bullet spread (0 = pinpoint)
+      "InaccuracyStand": 0.0,        // Standing inaccuracy
+      "InaccuracyCrouch": 0.0,       // Crouching inaccuracy
+      "InaccuracyJump": 0.0,         // Jumping inaccuracy
+      "InaccuracyMove": 0.0,         // Moving inaccuracy
+      "RecoilMagnitude": 0.0,        // Recoil kick magnitude
+      "RecoilAngle": 0.0,            // Recoil angle (-360..360)
+      "DeployDuration": 1.0,         // Draw/deploy animation duration (sec)
+      "IsFullAuto": true,            // Full-auto firing mode
+      "UnzoomsAfterShot": false,     // Unzoom after firing (for scoped weapons)
+
+      // --- Acquisition, Quota & Drop ---
+      "BlockUsing": false,                   // Block both buying and picking up this weapon
+      "IgnorePickUpFromBlockUsing": false,   // If true, BlockUsing only blocks buying (allows pickup)
+      "BlockBuy": false,                     // Block buying only
+      "BlockPickUp": false,                  // Block picking up only
+      "BlockDrop": false,                    // Block dropping this weapon
+      "AutoRemoveDroppedAfterSeconds": 0.0,  // Auto-remove dropped instances after X seconds
+      "AdminFlagsToIgnoreBlockUsing": ["sourcesystem.bypass", "@css/root"],
+
+      // Dynamic per-team quota: { "minPlayers": limit }
+      // Example: max 2 when team has 0+ players, max 4 when team has 10+ players
+      "WeaponQuota": {
+        "0": 0
+      },
+      // Dynamic server-wide quota: { "minTotalPlayers": limit }
+      "GlobalQuota": {
+        "0": 0
+      },
+      // Map-specific quota overrides
+      "MapSpecificQuota": {
+        // "de_dust2": { "0": 1, "10": 2 }
+      },
+
+      // --- Damage & Combat Rules ---
+      "OnlyHeadshot": false,         // Block non-headshot hits (0 damage)
+      "OneTapHeadshot": false,       // Instant kill on headshot
+      "NoScopeOnly": false,          // Deal no damage while scoped (noscope only)
+      "RequireScope": false,         // Deal no damage unless scoped
+      "NoScopeDamage": "",           // Damage formula for noscope hits (e.g., "*1.5", "=100")
+
+      // Damage formulas: "=100" (fixed), "*1.5" (multiply), "/2" (divide), "+10" (add), "-5" (subtract)
+      "Damage": "",                  // Global damage formula
+      "HeadDamage": "",              // Head hitgroup formula
+      "ChestDamage": "",             // Chest hitgroup formula
+      "StomachDamage": "",           // Stomach hitgroup formula
+      "LimbDamage": "",              // Arm/leg hitgroup formula
+
+      // Distance-based damage (meters): "min-max:formula;min+:formula"
+      // Example: "0-10:*1.2;10-25:=50;25+:*0.8"
+      "DistanceDamage": "",
+
+      "FriendlyFire": false,         // Friendly fire for this weapon
+      "SelfDamage": true,            // Self-damage for this weapon
+      "DisableTagging": false,       // Disable movement slowdown (tagging) on hit
+
+      // --- Weapon-Specific Kill Rewards ---
+      "RefillClipOnKill": false,
+      "RefillAmmoOnKill": false,
+      "RefillOnHeadshotOnly": false,
+      "HealOnKill": 0,
+      "ArmorOnKill": 0
+    },
+
+    "weapon_smokegrenade": {
+      // Custom throw velocity and smoke color for grenades
+      "ThrowVelocity": 1.0,
+      // Color formats: "#FF00AA", "255,120,0", "team" (team color), "random"
+      "SmokeColor": "team"
+    }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 6. WEAPON GROUP QUOTAS (WeaponGroupQuotas)
+  // ----------------------------------------------------------------------------
+  // Share a single quota pool across multiple weapons (e.g., all snipers)
+  "WeaponGroupQuotas": {
+    "snipers": {
+      "Enabled": false,
+      "Weapons": ["weapon_awp", "weapon_ssg08", "weapon_scar20", "weapon_g3sg1"],
+      "TeamQuota": { "0": 1, "10": 2 },
+      "GlobalQuota": { "0": 2, "16": 4 },
+      "AdminFlagsToBypass": ["sourcesystem.bypass"]
+    }
+    // Shorthand syntax is also supported: "heavy": { "0": 1 }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 7. UTILITY / GRENADE RULES (Utility)
+  // ----------------------------------------------------------------------------
+  "Utility": {
+    "Enabled": false,
+
+    // Prevent blinding teammates or yourself with flashbangs
+    "NoTeamFlash": true,
+    "NoSelfFlash": true,
+
+    // Flashbang blindness duration multiplier (0.5 = half, 1.0 = normal)
+    "FlashDurationMultiplier": 1.0,
+
+    // Global smoke color ("#RRGGBB", "R,G,B", "team", "random")
+    "SmokeColor": "team",
+
+    // Grenade throw velocity multiplier (min: 1.0)
+    "ThrowVelocity": 1.0,
+
+    // Automatically refill thrown grenades after X seconds (0 = disabled)
+    "RefillGrenadesAfterSeconds": 0.0,
+    "RefillGrenadesList": ["weapon_hegrenade", "weapon_flashbang", "weapon_smokegrenade"],
+
+    // Per-team grenade quotas
+    "GrenadeQuotas": {
+      // "weapon_flashbang": 2,
+      // "weapon_smokegrenade": 1
+    }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 8. ANTI-SPAM & GROUND CLEANER (AntiSpam)
+  // ----------------------------------------------------------------------------
+  "AntiSpam": {
+    "Enabled": true,
+
+    // Weapon drop spam protection
+    "EnableDropSpamProtection": true,
+    "DropCooldownSeconds": 1.2,
+    "MaxDropsInWindow": 3,
+    "DropWindowSeconds": 4.0,
+    "DropPenaltySeconds": 2.5,
+    "AllowC4DropAlways": true,
+
+    // Weapon buy spam protection
+    "EnableBuySpamProtection": true,
+    "BuyCooldownSeconds": 0.5,
+    "MaxBuysInWindow": 4,
+    "BuyWindowSeconds": 3.0,
+    "BuyPenaltySeconds": 2.0,
+
+    // Ground weapon & projectile cleaner
+    "EnableGroundCleaner": true,
+    "GroundCleanerIntervalSeconds": 2.0,
+    "GroundItemLifetimeSeconds": 15.0,
+    "GrenadeGroundLifetimeSeconds": 8.0,
+    "MaxGroundItemsLimit": 12,
+    "CleanOnRoundStart": true,
+    "CleanOnRoundEnd": false,
+    "CleanDecoyProjectiles": true,
+    "MaxDecoyProjectilesLimit": 3,
+    "ProtectedWeapons": ["weapon_c4"],
+
+    // Player warnings and bypass permission
+    "NotifyPlayerOnBlock": true,
+    "WarningCooldownSeconds": 2.0,
+    "DropSpamWarningMessage": "[lightred]You are dropping weapons too fast! Please wait.[default]",
+    "BuySpamWarningMessage": "[lightred]You are buying weapons too fast! Please wait.[default]",
+    "AdminPermission": "sourcesystem.admin"
+  },
+
+  // ----------------------------------------------------------------------------
+  // 9. PARACHUTE SYSTEM (Parachute)
+  // ----------------------------------------------------------------------------
+  "Parachute": {
+    "Enabled": true,
+
+    // Maximum fall speed while parachute is open (units/sec, min: 1.0)
+    "FallSpeed": 85.0,
+
+    // true: constant fall speed | false: smooth deceleration using Decrease steps
+    "Linear": true,
+    "Decrease": 0.0,
+
+    // Custom parachute .vmdl model path (empty = no model)
+    "Model": "",
+
+    // Restrict parachute usage to players with this flag (empty = everyone)
+    "AdminFlag": "",
+
+    // Disable parachute while carrying a hostage
+    "DisableWhenCarryingHostage": false
+  }
+}
