@@ -1,6 +1,33 @@
 # SourceSystem
 
+[![Source2Mod](https://img.shields.io/badge/Source2Mod-C%2B%2B20-blue.svg)](https://github.com/Source2Mod/source2mod-sdk)
+[![Language](https://img.shields.io/badge/C%2B%2B-20-00599C.svg)](https://en.cppreference.com/w/cpp/20)
+[![Game](https://img.shields.io/badge/CS2-Dedicated%20Server-orange.svg)](https://www.counter-strike.net/)
+[![GitHub](https://img.shields.io/badge/GitHub-surfevo%2Fsourcesystem-181717.svg?logo=github)](https://github.com/surfevo/sourcesystem)
+
+[Türkçe](README.md) | **English**
+
 Map-aware **Counter-Strike 2 / Source2Mod (C++20)** plugin for weapon rules, VData & damage overrides, spawn loadouts, utility mechanics, parachute, anti-spam/ground cleaner, and interactive weapon & admin menus.
+
+> **AI-Assisted Development Note:** This plugin was developed with AI assistance (LLMs used for architecture, C++20 implementation, unit test scaffolding, and documentation), then tested and refined in-game.
+
+---
+
+## Screenshots & Media
+
+> Replace the placeholder image paths below by placing your screenshots inside `docs/images/` (or paste GitHub issue/PR image URLs directly).
+
+| Weapon Menu (Panorama HUD) | Admin Menu & Live Presets |
+| :---: | :---: |
+| ![SourceSystem Weapon Menu](docs/images/sourcesystem-weapon-menu.png) | ![SourceSystem Admin Menu](docs/images/sourcesystem-admin-menu.png) |
+| *`CustomhudManager_s2m` (`HudMenu`) with `CenterHtmlMenu` fallback* | *In-game admin menu, live presets & `sm_ss_info`* |
+
+| Custom VData & Combat Rules | Parachute & Utility Effects |
+| :---: | :---: |
+| ![VData & Combat Overrides](docs/images/sourcesystem-combat.png) | ![Parachute & Smoke Color](docs/images/sourcesystem-utility.png) |
+| *Runtime `CCSWeaponBaseVData`, hitgroup & headshot-only rules* | *`IN_USE` parachute & custom `SmokeColor` utility mechanics* |
+
+---
 
 ## Features
 
@@ -27,12 +54,16 @@ Map-aware **Counter-Strike 2 / Source2Mod (C++20)** plugin for weapon rules, VDa
   - Sliding-window drop/buy spam limiter and ground weapon/decoy cleaner.
   - Shared C++ interface (`public/sourcesystem_api.h` — `ISourceSystemAPI`) and SourcePawn include (`scripting/include/sourcesystem.inc`).
 
+---
+
 ## Installation
 
-1. Download `sourcesystem-linux.tar.gz` or `sourcesystem-windows.zip` from GitHub Releases.
+1. Download `sourcesystem-linux.tar.gz` or `sourcesystem-windows.zip` from [GitHub Releases](https://github.com/surfevo/sourcesystem/releases).
 2. Extract `addons/` into your server's `game/csgo/` directory.
 3. *(Optional)* Install `CustomhudManager_s2m` for Panorama HUD menus; otherwise `CenterHtmlMenu` is used automatically.
 4. Customize files under `addons/source2mod/configs/sourcesystem/` (`config.jsonc`, `maps/*.jsonc`, `presets/*.jsonc`, `translations/*.jsonc`).
+
+---
 
 ## Commands (`sm_*`)
 
@@ -41,7 +72,7 @@ Map-aware **Counter-Strike 2 / Source2Mod (C++20)** plugin for weapon rules, VDa
 | --- | --- | --- |
 | `sm_guns [weapon]` | `!guns`, `!silah`, `!weapons`, `!weapon`, `!pistol` | Opens the weapon menu or equips a weapon by short alias (e.g. `!guns ak`). |
 | `sm_parachute` | `!parachute`, `!parasut` | Toggles your personal parachute preference. |
-| *(Quick Aliases)* | `!ak`, `!m4`, `!m4a1`, `!awp`, `!deagle`, `!usp`, `!glock`, `!ssg`, etc. | Equips weapons directly from chat when `EnableQuickWeaponShortcuts` is enabled. |
+| *(Quick Aliases)* | `!ak`, `!m4`, `!m4a1`, `!awp`, `!deagle`, `!usp`, `!glock`, `!ssg` vb. | Equips weapons directly from chat when `EnableQuickWeaponShortcuts` is enabled. |
 
 ### Admin Commands
 | Command | Permission | Description |
@@ -56,6 +87,8 @@ Map-aware **Counter-Strike 2 / Source2Mod (C++20)** plugin for weapon rules, VDa
 | `sm_cleanweapons` | `sourcesystem.admin` | Immediately cleans unprotected dropped weapons and projectiles. |
 | `sm_antispam [clean\|toggle]` | `sourcesystem.admin` | Shows or toggles anti-spam/ground cleaner status. |
 
+---
+
 ## Permissions (`permissions.json`)
 
 - `sourcesystem.admin` — Full admin access and admin menu
@@ -63,7 +96,9 @@ Map-aware **Counter-Strike 2 / Source2Mod (C++20)** plugin for weapon rules, VDa
 - `sourcesystem.info` — Status, stats, and simulation commands
 - `sourcesystem.bypass` — Weapon restriction & quota bypass
 
+---
+
 ## Developer API
 
 - **C++**: `public/sourcesystem_api.h` (`ISourceSystemAPI`, `SOURCESYSTEM_INTERFACE_VERSION = "ISourceSystemAPI001"`)
-- **SourcePawn**: `addons/source2mod/scripting/include/sourcesystem.inc` (`SourceSystem_GetCurrentMap`, `SourceSystem_IsWeaponBlocked`, `SourceSystem_OpenWeaponMenu`, `SourceSystem_ReloadConfig`, `SourceSystem_SetPreset`, `SourceSystem_GetActivePreset`)
+- **SourcePawn**: `scripting/include/sourcesystem.inc` (`SourceSystem_GetCurrentMap`, `SourceSystem_IsWeaponBlocked`, `SourceSystem_OpenWeaponMenu`, `SourceSystem_ReloadConfig`, `SourceSystem_SetPreset`, `SourceSystem_GetActivePreset`)
