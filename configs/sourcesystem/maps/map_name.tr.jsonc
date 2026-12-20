@@ -1,0 +1,429 @@
+{
+  // ============================================================================
+  // SourceSystem - Örnek / Şablon Harita Yapılandırması (map_name.jsonc)
+  // ============================================================================
+  // Konum:
+  //   addons/source2mod/configs/sourcesystem/maps/<harita_adi_veya_desen>.jsonc
+  //
+  // Nasıl Çalışır?
+  //   1) Bu dosyayı kopyalayıp adını hedef haritaya göre değiştirin:
+  //      - Tam harita adı : de_dust2.jsonc
+  //      - Önek eşleşmesi : aim_.jsonc (veya aim_*.jsonc) -> tüm aim_* haritaları
+  //      - İçerik eşleşmesi: _awp_.jsonc -> adında "awp" geçen haritalar
+  //      - Dosya adı yerine içerideki "Pattern" alanı da kullanılabilir:
+  //          "Pattern": "regex:^surf_.*_go$"
+  //          "Pattern": "workshop:3070244462"
+  //          "Pattern": "*"  (tüm haritalar için varsayılan katman)
+  //
+  //   2) Katman Birleştirme Sırası:
+  //      Main (config.jsonc) -> Eşleşen Maps/*.jsonc profilleri (önceliğe göre)
+  //      -> Aktif Preset'ler -> WarmupPreset (ısınmadaysa)
+  //
+  //   3) Sıfırlama (Reset) Belirteçleri:
+  //      Global/Main'den gelen bir ayarı bu haritada temizlemek/sıfırlamak için
+  //      değer olarak "default", "none", "reset" veya null verebilirsiniz.
+  //
+  //   4) Sohbet Renk Etiketleri (Prefix / Mesaj alanları için):
+  //      [default], [/], [white], [darkred], [lightpurple], [green], [olive],
+  //      [lime], [red], [grey], [gray], [yellow], [silver], [bluegrey], [blue],
+  //      [darkblue], [purple], [magenta], [lightred], [gold], [orange]
+  //
+  // NOT: Bu dosya şablon olduğu için "Enabled": false ile gelir.
+  //      Kendi harita dosyanızı oluşturduğunuzda "Enabled": true yapın.
+  // ============================================================================
+
+  // Bu harita profilinin aktif olup olmadığı (varsayılan: true)
+  "Enabled": false,
+
+  // Global/Main kurallarının miras alınıp alınmayacağı (true: birleştir, false: sıfırdan başla)
+  "InheritGlobal": true,
+
+  // İsteğe bağlı harita deseni (boş bırakılırsa dosya adından otomatik alınır)
+  // Örnekler: "de_mirage", "aim_*", "_awp_", "regex:^surf_", "workshop:123456789"
+  "Pattern": "map_name",
+
+  // Birden fazla profil aynı haritaya eşleşirse uygulanma sırası (büyük değer daha sonra uygulanır ve ezer)
+  "Priority": 10,
+
+  // presets/*.jsonc veya config.jsonc -> Presets altındaki hazır kural paketlerini uygular
+  // Tekil kullanım için "Preset": "hs_only" da yazılabilir.
+  "Presets": [
+    // "hs_only"
+  ],
+
+  // ----------------------------------------------------------------------------
+  // 1. GENEL AYARLAR (Settings)
+  // ----------------------------------------------------------------------------
+  "Settings": {
+    // Sohbet mesajlarının başına eklenen ön ek
+    "Prefix": "[gold][SourceSystem][default] ",
+
+    // Her tur başında aktif harita kurallarını oyunculara duyur
+    "AnnounceMapRulesOnRoundStart": true,
+
+    // Duyuru şekli: "chat" | "centerhtml" | "hud" | "both"
+    "AnnouncementMode": "chat",
+
+    // Loadout / ekipman kurallarını botlara da uygula
+    "ApplyLoadoutToBots": true,
+
+    // CustomhudManager_s2m yüklüyse Panorama HUD menüsü kullan (yoksa CenterHtmlMenu'ye düşer)
+    "UseCustomHudMenu": true,
+
+    // HUD menü konumu: "left" | "center" | "right"
+    "HudMenuPosition": "left",
+
+    // Isınma (warmup) sırasında otomatik uygulanacak preset adı (boş = kapalı)
+    "WarmupPreset": "",
+
+    // !ak, !m4, !awp, !deagle, !usp gibi hızlı silah kısayollarını aç/kapat
+    "EnableQuickWeaponShortcuts": true,
+
+    // Oyuncu tercihlerini (silah seçimi, otomatik menü, paraşüt) cookie olarak kaydet
+    "EnableCookiesPersistence": true,
+
+    // Varsayılan çeviri dili: "tr" | "en" | "pt-br"
+    "DefaultLanguage": "tr"
+  },
+
+  // ----------------------------------------------------------------------------
+  // 2. OYUNCU KURALLARI (Player)
+  // ----------------------------------------------------------------------------
+  "Player": {
+    "Enabled": true,
+
+    // Doğuşta başlangıç canı ve maksimum can limiti (min: 1)
+    "Health": 100,
+    "MaxHealth": 100,
+
+    // Doğuşta zırh (0-100+), kask ve CT için imha kiti (defuser)
+    "Armor": 100,
+    "Helmet": true,
+    "Defuser": false,
+
+    // Yerçekimi ve hareket hızı çarpanları (1.0 = normal)
+    "GravityScale": 1.0,
+    "VelocityModifier": 1.0,
+
+    // Düşüş hasarı çarpanı (0.0 = düşüş hasarı yok, 1.0 = normal)
+    "FallDamageMultiplier": 1.0,
+
+    // Kendine hasar (el bombası, molotof vb.) ve takım arkadaşı hasarı (friendly fire)
+    "SelfDamage": true,
+    "FriendlyFire": false,
+
+    // Tüm silahların yere atılmasını engelle (bıçak/C4 hariç kurallara göre)
+    "BlockAllDrops": false,
+
+    // Yere düşen tüm silahları X saniye sonra otomatik sil (0 = devre dışı)
+    "AutoRemoveDroppedAfterSeconds": 0.0,
+
+    // Öldürme (kill) başına kazanılan can, zırh ve can yenileme üst sınırı
+    "HealOnKill": 0,
+    "ArmorOnKill": 0,
+    "MaxHealOnKill": 100,
+
+    // Öldürme sonrası şarjörü / yedek mermiyi doldur
+    "RefillClipOnKill": false,
+    "RefillAmmoOnKill": false,
+
+    // true ise yukarıdaki Kill ödülleri yalnızca headshot (kafa vuruşu) ile çalışır
+    "RefillOnHeadshotOnly": false,
+
+    // KillStreak (öldürme serisi) sohbet duyurusu ve seri başına ekstra hız bonusu
+    "KillStreakAnnounce": false,
+    "KillStreakSpeedBonus": 0.0
+  },
+
+  // ----------------------------------------------------------------------------
+  // 3. DOĞUŞ EKİPMANI (Loadout)
+  // ----------------------------------------------------------------------------
+  "Loadout": {
+    "Enabled": false,
+
+    // Doğuşta mevcut silahları temizle (PreserveKnife / PreserveC4 hariç)
+    "StripWeaponsOnSpawn": true,
+    "PreserveKnife": true,
+    "PreserveC4": true,
+
+    // Herkese, sadece T'ye, sadece CT'ye veya VIP oyunculara verilecek silahlar
+    "GiveWeapons": [],
+    "GiveWeaponsT": ["weapon_ak47", "weapon_deagle"],
+    "GiveWeaponsCT": ["weapon_m4a1_silencer", "weapon_deagle"],
+    "GiveWeaponsVip": ["weapon_hegrenade", "weapon_flashbang"],
+
+    // GiveWeaponsVip için gereken admin/VIP bayrakları
+    "VipFlags": ["@css/vip", "sourcesystem.vip"],
+
+    // Doğuşta otomatik olarak birincil silaha geç
+    "SelectPrimaryOnSpawn": true,
+
+    // true ise oyuncu !guns menüsünden silah seçtiyse GiveWeapons yerine onu verir
+    "RespectPlayerMenuSelection": true
+  },
+
+  // ----------------------------------------------------------------------------
+  // 4. SİLAH MENÜSÜ (WeaponMenu)
+  // ----------------------------------------------------------------------------
+  "WeaponMenu": {
+    "Enabled": false,
+
+    // Menü modu: "Full" (Birincil + Tabanca) | "PistolOnly" | "PrimaryOnly"
+    "Mode": "Full",
+
+    // Oyuncu doğduğunda menüyü otomatik aç
+    "OpenOnSpawn": false,
+
+    // Menüden silah seçildiği anda hemen ver (GraceSeconds süresi içinde)
+    "GiveImmediatelyOnSelect": true,
+    "GiveImmediatelyGraceSeconds": 15.0,
+
+    // Yeni silah vermeden önce oyuncunun mevcut silahını sil
+    "StripBeforeGive": true,
+
+    // Menüde "Aynı Silahlar" ve "Rastgele Silah" seçeneklerini göster
+    "ShowSameAndRandomOptions": true,
+
+    // Menüde izin verilmeyen diğer silahların kullanılmasını kısıtla
+    "RestrictOtherWeapons": false,
+
+    // Oyuncu seçim yapmadıysa varsayılan silahlar
+    "DefaultPrimary": "weapon_ak47",
+    "DefaultPistol": "weapon_deagle",
+
+    // İzin verilen kategoriler:
+    // "rifles", "snipers", "smgs", "shotguns", "heavy", "pistols", "grenades", "equipment"
+    "AllowedCategories": ["rifles", "snipers", "smgs", "pistols"],
+
+    // Boş değilse yalnızca bu listedeki silahlar menüde görünür
+    "AllowedWeapons": [],
+
+    // Menüden hariç tutulacak silahlar (ör. ["weapon_scar20", "weapon_g3sg1"])
+    "ExcludedWeapons": []
+  },
+
+  // ----------------------------------------------------------------------------
+  // 5. SİLAH KURALLARI VE VDATA GEÇERSİZ KILMA (WeaponDatas)
+  // ----------------------------------------------------------------------------
+  // Anahtar olarak CS2 silah classname'i kullanılır:
+  //   Rifles   : weapon_ak47, weapon_m4a1, weapon_m4a1_silencer, weapon_aug, weapon_sg556, weapon_famas, weapon_galilar
+  //   Snipers  : weapon_awp, weapon_ssg08, weapon_scar20, weapon_g3sg1
+  //   SMGs     : weapon_mp9, weapon_mac10, weapon_mp5sd, weapon_mp7, weapon_ump45, weapon_p90, weapon_bizon
+  //   Shotguns : weapon_xm1014, weapon_nova, weapon_mag7, weapon_sawedoff
+  //   Heavy    : weapon_m249, weapon_negev
+  //   Pistols  : weapon_deagle, weapon_usp_silencer, weapon_glock, weapon_p250, weapon_fiveseven,
+  //              weapon_tec9, weapon_cz75a, weapon_elite, weapon_hkp2000, weapon_revolver
+  //   Grenades : weapon_hegrenade, weapon_flashbang, weapon_smokegrenade, weapon_molotov, weapon_incgrenade, weapon_decoy
+  //   Equipment: weapon_taser, weapon_c4, weapon_knife
+  "WeaponDatas": {
+    "weapon_ak47": {
+      // --- Yaşam Döngüsü ve Kapsam ---
+      "Enabled": true,               // false yapılırsa bu silah kuralı katmandan silinir
+      "Team": "",                    // Boş = herkes | "T" | "CT"
+      "AllowInWarmup": true,         // Isınmada kural geçerli olsun mu
+      "WarmupOnly": false,           // Sadece ısınmada mı geçerli olsun
+      "MinRound": 0,                 // Kuralın aktif olacağı minimum tur (0 = sınır yok)
+      "MaxRound": 0,                 // Kuralın aktif olacağı maksimum tur (0 = sınır yok)
+      "DisableInPistolRound": false, // Tabanca turunda kuralı kapat
+      "PistolRoundOnly": false,      // Sadece tabanca turunda aktif et
+
+      // --- Şarjör, Mermi ve Yeniden Doldurma ---
+      "Clip": 30,                    // Şarjör kapasitesi (VData)
+      "Ammo": 90,                    // Yedek mermi kapasitesi (VData)
+      "UnlimitedAmmo": false,        // Sınırsız yedek mermi
+      "UnlimitedClip": false,        // Şarjör hiç azalmaz (reload gerekmez)
+      "ReloadAfterShoot": false,     // Her atıştan sonra otomatik şarjör doldur
+
+      // --- Genişletilmiş CCSWeaponBaseVData Özellikleri ---
+      "Price": 2700,                 // Satın alma fiyatı
+      "KillAward": 300,              // Öldürme para ödülü
+      "CycleTime": 0.1,              // Atış aralığı (saniye, min: 0.01; düşük = daha hızlı)
+      "MaxSpeed": 215.0,             // Silah eldeyken maksimum koşu hızı
+      "AttackMovespeedFactor": 0.34, // Ateş ederken hareket hızı çarpanı
+      "HeadshotMultiplier": 4.0,     // Kafa hasar çarpanı
+      "ArmorRatio": 1.55,            // Zırh delme oranı
+      "Penetration": 2.0,            // Duvar delme gücü
+      "Range": 8192.0,               // Maksimum etkili menzil
+      "RangeModifier": 0.98,         // Mesafeye bağlı hasar koruma oranı
+      "NumBullets": 1,               // Tek atışta çıkan mermi sayısı (pompalı gibi)
+      "Spread": 0.0,                 // Temel mermi dağılımı (0 = nokta atışı)
+      "InaccuracyStand": 0.0,        // Ayakta isabetsizlik
+      "InaccuracyCrouch": 0.0,       // Eğilerek isabetsizlik
+      "InaccuracyJump": 0.0,         // Zıplarken isabetsizlik
+      "InaccuracyMove": 0.0,         // Hareket ederken isabetsizlik
+      "RecoilMagnitude": 0.0,        // Geri tepme şiddeti
+      "RecoilAngle": 0.0,            // Geri tepme açısı (-360..360)
+      "DeployDuration": 1.0,         // Silah çekme animasyon süresi (sn)
+      "IsFullAuto": true,            // Tam otomatik ateş modu
+      "UnzoomsAfterShot": false,     // Atış sonrası dürbünden çık (sniperlar için)
+
+      // --- Edinim, Kota ve Atılma (Acquisition & Quota) ---
+      "BlockUsing": false,                   // Silahı kullanmayı (alma + satın alma) tamamen engelle
+      "IgnorePickUpFromBlockUsing": false,   // true ise BlockUsing yerden almayı engellemez, sadece satın almayı engeller
+      "BlockBuy": false,                     // Sadece satın almayı engelle
+      "BlockPickUp": false,                  // Sadece yerden almayı engelle
+      "BlockDrop": false,                    // Silahı yere atmayı engelle
+      "AutoRemoveDroppedAfterSeconds": 0.0,  // Bu silahtan yere atılanları X sn sonra sil
+      "AdminFlagsToIgnoreBlockUsing": ["sourcesystem.bypass", "@css/root"],
+
+      // Takım içi dinamik kota: { "minOyuncu": limit }
+      // Örnek: Takımda 0+ oyuncu varken max 2, 10+ oyuncu varken max 4 adet
+      "WeaponQuota": {
+        "0": 0
+      },
+      // Sunucu geneli dinamik kota: { "minToplamOyuncu": limit }
+      "GlobalQuota": {
+        "0": 0
+      },
+      // Belirli haritalara özel kota tablosu
+      "MapSpecificQuota": {
+        // "de_dust2": { "0": 1, "10": 2 }
+      },
+
+      // --- Hasar ve Çatışma Kuralları ---
+      "OnlyHeadshot": false,         // Kafa dışındaki vuruşları engelle (0 hasar)
+      "OneTapHeadshot": false,       // Kafa vuruşunda tek atışta öldür
+      "NoScopeOnly": false,          // Dürbün açıkken hasar veremez (sadece noscope)
+      "RequireScope": false,         // Dürbün açmadan hasar veremez
+      "NoScopeDamage": "",           // Dürbünsüz hasar formülü (ör. "*1.5", "=100")
+
+      // Hasar formülleri: "=100" (sabit), "*1.5" (çarp), "/2" (böl), "+10" (ekle), "-5" (çıkar)
+      "Damage": "",                  // Genel hasar formülü
+      "HeadDamage": "",              // Kafa bölgesi formülü
+      "ChestDamage": "",             // Göğüs bölgesi formülü
+      "StomachDamage": "",           // Karın bölgesi formülü
+      "LimbDamage": "",              // Kol/bacak bölgesi formülü
+
+      // Mesafe (metre) bazlı hasar: "min-max:formül;min+:formül"
+      // Örnek: "0-10:*1.2;10-25:=50;25+:*0.8"
+      "DistanceDamage": "",
+
+      "FriendlyFire": false,         // Bu silah için takım arkadaşı hasarı
+      "SelfDamage": true,            // Bu silah için kendine hasar
+      "DisableTagging": false,       // Vurulan oyuncunun yavaşlamasını (tagging) kapat
+
+      // --- Silaha Özel Kill Ödülleri ---
+      "RefillClipOnKill": false,
+      "RefillAmmoOnKill": false,
+      "RefillOnHeadshotOnly": false,
+      "HealOnKill": 0,
+      "ArmorOnKill": 0
+    },
+
+    "weapon_smokegrenade": {
+      // El bombası / smoke için özel fırlatma hızı ve smoke rengi
+      "ThrowVelocity": 1.0,
+      // Renk biçimleri: "#FF00AA", "255,120,0", "team" (takım rengi), "random" (rastgele)
+      "SmokeColor": "team"
+    }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 6. SİLAH GRUBU KOTALARI (WeaponGroupQuotas)
+  // ----------------------------------------------------------------------------
+  // Birden fazla silahı tek bir kota havuzunda sınırlar (ör. tüm sniperlar)
+  "WeaponGroupQuotas": {
+    "snipers": {
+      "Enabled": false,
+      "Weapons": ["weapon_awp", "weapon_ssg08", "weapon_scar20", "weapon_g3sg1"],
+      "TeamQuota": { "0": 1, "10": 2 },
+      "GlobalQuota": { "0": 2, "16": 4 },
+      "AdminFlagsToBypass": ["sourcesystem.bypass"]
+    }
+    // Kısa yazım da desteklenir: "heavy": { "0": 1 }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 7. UTILITY / EL BOMBASI KURALLARI (Utility)
+  // ----------------------------------------------------------------------------
+  "Utility": {
+    "Enabled": false,
+
+    // Takım arkadaşlarını ve kendini flash ile kör etmeyi engelle
+    "NoTeamFlash": true,
+    "NoSelfFlash": true,
+
+    // Flash körlük süresi çarpanı (0.5 = yarı süre, 1.0 = normal)
+    "FlashDurationMultiplier": 1.0,
+
+    // Global smoke rengi ("#RRGGBB", "R,G,B", "team", "random")
+    "SmokeColor": "team",
+
+    // Bomba fırlatma hızı çarpanı (min: 1.0)
+    "ThrowVelocity": 1.0,
+
+    // Atılan bombaları X saniye sonra otomatik yenile (0 = kapalı)
+    "RefillGrenadesAfterSeconds": 0.0,
+    "RefillGrenadesList": ["weapon_hegrenade", "weapon_flashbang", "weapon_smokegrenade"],
+
+    // Takım başına el bombası kotaları
+    "GrenadeQuotas": {
+      // "weapon_flashbang": 2,
+      // "weapon_smokegrenade": 1
+    }
+  },
+
+  // ----------------------------------------------------------------------------
+  // 8. ANTI-SPAM VE YER TEMİZLEYİCİ (AntiSpam)
+  // ----------------------------------------------------------------------------
+  "AntiSpam": {
+    "Enabled": true,
+
+    // Silah atma (Drop) spam koruması
+    "EnableDropSpamProtection": true,
+    "DropCooldownSeconds": 1.2,
+    "MaxDropsInWindow": 3,
+    "DropWindowSeconds": 4.0,
+    "DropPenaltySeconds": 2.5,
+    "AllowC4DropAlways": true,
+
+    // Satın alma (Buy) spam koruması
+    "EnableBuySpamProtection": true,
+    "BuyCooldownSeconds": 0.5,
+    "MaxBuysInWindow": 4,
+    "BuyWindowSeconds": 3.0,
+    "BuyPenaltySeconds": 2.0,
+
+    // Yerdeki silah ve mermi temizleyici
+    "EnableGroundCleaner": true,
+    "GroundCleanerIntervalSeconds": 2.0,
+    "GroundItemLifetimeSeconds": 15.0,
+    "GrenadeGroundLifetimeSeconds": 8.0,
+    "MaxGroundItemsLimit": 12,
+    "CleanOnRoundStart": true,
+    "CleanOnRoundEnd": false,
+    "CleanDecoyProjectiles": true,
+    "MaxDecoyProjectilesLimit": 3,
+    "ProtectedWeapons": ["weapon_c4"],
+
+    // Oyuncu uyarıları ve bypass izni
+    "NotifyPlayerOnBlock": true,
+    "WarningCooldownSeconds": 2.0,
+    "DropSpamWarningMessage": "[lightred]Cok hizli silah atiyorsunuz! Lutfen bekleyin.[default]",
+    "BuySpamWarningMessage": "[lightred]Cok hizli silah satin aliyorsunuz! Lutfen bekleyin.[default]",
+    "AdminPermission": "sourcesystem.admin"
+  },
+
+  // ----------------------------------------------------------------------------
+  // 9. PARAŞÜT SİSTEMİ (Parachute)
+  // ----------------------------------------------------------------------------
+  "Parachute": {
+    "Enabled": true,
+
+    // Paraşüt açıkken maksimum düşüş hızı (birim/sn, min: 1.0)
+    "FallSpeed": 85.0,
+
+    // true: sabit düşüş hızı | false: Decrease adımlarıyla yumuşak yavaşlama
+    "Linear": true,
+    "Decrease": 0.0,
+
+    // Özel paraşüt .vmdl model yolu (boş = modelsiz)
+    "Model": "",
+
+    // Sadece belirli bir yetkiye sahip oyuncular kullanabilsin (boş = herkes)
+    "AdminFlag": "",
+
+    // Rehine taşırken paraşütü devre dışı bırak
+    "DisableWhenCarryingHostage": false
+  }
+}
