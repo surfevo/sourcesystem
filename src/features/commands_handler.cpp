@@ -175,7 +175,7 @@ CCSPlayerController* CommandsHandler::ResolveInvoker(const Source2ModCommandCont
     {
         return nullptr;
     }
-    return CCSPlayerController::FromSlot(slot);
+    return CBasePlayerController::FromSlot(slot);
 }
 
 void CommandsHandler::ReplyFormatted(const Source2ModCommandContext& ctx, std::string_view taggedMessage) const

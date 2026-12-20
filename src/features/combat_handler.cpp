@@ -508,7 +508,7 @@ Action CombatHandler::OnPlayerDeath(IGameEvent* pEvent, bool post, bool&)
             {
                 for (int i = 0; i < gv->maxClients; ++i)
                 {
-                    CCSPlayerController* pTarget = CCSPlayerController::FromSlot(i);
+                    CCSPlayerController* pTarget = CBasePlayerController::FromSlot(i);
                     if (!pTarget || !pTarget->IsConnected() || pTarget->IsBot())
                         continue;
 

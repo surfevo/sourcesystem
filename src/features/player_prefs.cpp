@@ -43,7 +43,7 @@ void PlayerPrefsManager::LoadForSlot(CPlayerSlot slot)
     if (!g_pSource2ModCookies->AreCookiesCached(slot))
         return;
 
-    CCSPlayerController* pPlayer = CCSPlayerController::FromSlot(slot);
+    CCSPlayerController* pPlayer = CBasePlayerController::FromSlot(slot);
     if (!pPlayer || pPlayer->IsBot())
         return;
 

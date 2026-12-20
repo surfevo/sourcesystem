@@ -221,7 +221,7 @@ Action AntiSpamHandler::OnClientDropCmd(const Source2ModCommandContext& ctx, con
     if (!slot.IsValid())
         return Action::Ignore;
 
-    CCSPlayerController* pPlayer = CCSPlayerController::FromSlot(slot);
+    CCSPlayerController* pPlayer = CBasePlayerController::FromSlot(slot);
     if (!pPlayer)
         return Action::Ignore;
 
@@ -239,7 +239,7 @@ Action AntiSpamHandler::OnClientBuyCmd(const Source2ModCommandContext& ctx, cons
     if (!slot.IsValid())
         return Action::Ignore;
 
-    CCSPlayerController* pPlayer = CCSPlayerController::FromSlot(slot);
+    CCSPlayerController* pPlayer = CBasePlayerController::FromSlot(slot);
     if (!pPlayer)
         return Action::Ignore;
 
@@ -393,7 +393,7 @@ void AntiSpamHandler::ScanAndCleanGround()
     {
         for (int i = 0; i < gv->maxClients; ++i)
         {
-            CCSPlayerController* pc = CCSPlayerController::FromSlot(i);
+            CCSPlayerController* pc = CBasePlayerController::FromSlot(i);
             if (!pc || !pc->IsConnected()) continue;
             CCSPlayerPawn* pawn = pc->GetPlayerPawn();
             if (!pawn) continue;
@@ -548,7 +548,7 @@ int AntiSpamHandler::CleanAllGroundItems()
     {
         for (int i = 0; i < gv->maxClients; ++i)
         {
-            CCSPlayerController* pc = CCSPlayerController::FromSlot(i);
+            CCSPlayerController* pc = CBasePlayerController::FromSlot(i);
             if (!pc || !pc->IsConnected()) continue;
             CCSPlayerPawn* pawn = pc->GetPlayerPawn();
             if (!pawn) continue;

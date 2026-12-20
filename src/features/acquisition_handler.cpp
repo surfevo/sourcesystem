@@ -231,7 +231,7 @@ HookReturn<AcquireResult> AcquisitionHandler::OnCanAcquirePre(CanAcquireContext&
         {
             for (int i = 0; i < gv->maxClients; ++i)
             {
-                CCSPlayerController* pOther = CCSPlayerController::FromSlot(i);
+                CCSPlayerController* pOther = CBasePlayerController::FromSlot(i);
                 if (!pOther || !pOther->IsConnected())
                     continue;
 

@@ -85,7 +85,7 @@ void ParachuteHandler::Initialize(IRuntimeHost* host)
     {
         for (int i = 0; i < gv->maxClients; ++i)
         {
-            if (CCSPlayerController* pc = CCSPlayerController::FromSlot(i); pc && pc->IsConnected())
+            if (CCSPlayerController* pc = CBasePlayerController::FromSlot(i); pc && pc->IsConnected())
                 m_states[i];
         }
     }
@@ -135,7 +135,7 @@ void ParachuteHandler::CleanupForPlayer(int slot)
     auto it = m_states.find(slot);
     if (it == m_states.end())
         return;
-    CCSPlayerController* pc = CCSPlayerController::FromSlot(slot);
+    CCSPlayerController* pc = CBasePlayerController::FromSlot(slot);
     CCSPlayerPawn* pawn = pc ? pc->GetPlayerPawn() : nullptr;
     ResetState(it->second, pawn, GetNormalGravityScale());
     m_states.erase(it);
@@ -259,7 +259,7 @@ void ParachuteHandler::OnGameFrame(bool simulating, bool, bool)
         if (it == m_states.end())
             continue;
 
-        CCSPlayerController* pPlayer = CCSPlayerController::FromSlot(i);
+        CCSPlayerController* pPlayer = CBasePlayerController::FromSlot(i);
         if (!pPlayer || !pPlayer->IsConnected())
             continue;
 
@@ -336,7 +336,7 @@ void ParachuteHandler::CleanupAllActive()
     {
         if (!kv.second.flying && kv.second.entityHandle.Get() == nullptr)
             continue;
-        CCSPlayerController* pc = CCSPlayerController::FromSlot(kv.first);
+        CCSPlayerController* pc = CBasePlayerController::FromSlot(kv.first);
         CCSPlayerPawn* pawn = pc ? pc->GetPlayerPawn() : nullptr;
         ResetState(kv.second, pawn, normalGravity);
     }

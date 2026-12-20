@@ -174,7 +174,7 @@ public:
             {
                 for (int i = 0; i < gv->maxClients; ++i)
                 {
-                    CCSPlayerController* pc = CCSPlayerController::FromSlot(i);
+                    CCSPlayerController* pc = CBasePlayerController::FromSlot(i);
                     if (pc && pc->IsConnected() && !pc->IsBot())
                     {
                         m_prefs.LoadForSlot(CPlayerSlot(i));

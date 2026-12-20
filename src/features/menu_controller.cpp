@@ -200,7 +200,7 @@ void MenuController::OpenBuiltMenu(CCSPlayerController* pPlayer, IBaseMenu* pRoo
                         bool anyOpen = false;
                         if (g_pSource2ModMenus && g_pSource2ModEntities)
                         {
-                            CCSPlayerController* ctrl = CCSPlayerController::FromSlot(s);
+                            CCSPlayerController* ctrl = CBasePlayerController::FromSlot(s);
                             if (ctrl && ctrl->IsConnected())
                             {
                                 IMenu* open = g_pSource2ModMenus->GetOpenMenu(ctrl);

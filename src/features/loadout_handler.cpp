@@ -159,7 +159,7 @@ Action LoadoutHandler::OnRoundStart(IGameEvent*, bool post, bool&)
 
     for (int i = 0; i < gv->maxClients; ++i)
     {
-        CCSPlayerController* pPlayer = CCSPlayerController::FromSlot(i);
+        CCSPlayerController* pPlayer = CBasePlayerController::FromSlot(i);
         if (!pPlayer || !pPlayer->IsConnected() || pPlayer->IsBot())
             continue;
 

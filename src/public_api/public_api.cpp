@@ -21,7 +21,7 @@ CCSPlayerController* PlayerFromSpClient(cell_t client)
     {
         return nullptr;
     }
-    CCSPlayerController* pCtrl = CCSPlayerController::FromSlot(static_cast<int>(client - 1));
+    CCSPlayerController* pCtrl = CBasePlayerController::FromSlot(static_cast<int>(client - 1));
     if (!pCtrl || !pCtrl->IsConnected())
     {
         return nullptr;
